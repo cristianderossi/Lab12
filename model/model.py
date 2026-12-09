@@ -5,7 +5,7 @@ class Model:
         """Definire le strutture dati utili"""
         # TODO
 
-        self.G=nx.DiGraph()
+        self.G=nx.Graph()
 
     def build_weighted_graph(self, year: int):
         """
@@ -28,9 +28,6 @@ class Model:
         :return: il peso massimo degli archi nel grafo
         """
         # TODO
-
-        return G.minimum_weight_edges(self.G)
-        return G.maximum_weight_edges(self.G)
 
 
     def count_edges_by_threshold(self, soglia):
