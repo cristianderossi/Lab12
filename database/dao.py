@@ -65,7 +65,7 @@ class DAO:
 
         try:
 
-            query='select * from tratta where anno <= %s'
+            query='select * from rotta where anno <= %s'
 
             cursor.execute(query,(anno_utente,))
 
