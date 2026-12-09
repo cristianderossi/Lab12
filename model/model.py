@@ -87,7 +87,7 @@ class Model:
         if len(peso_max)==0:
             return None
 
-        return peso_min,peso_max
+        return len(peso_min),len(peso_max)
 
 
 
