@@ -1,5 +1,8 @@
 import networkx as nx
 
+from database.dao import DAO
+
+
 class Model:
     def __init__(self):
         """Definire le strutture dati utili"""
@@ -14,6 +17,23 @@ class Model:
         Il peso del grafo è dato dal prodotto "distanza * fattore_strada"
         """
         # TODO
+
+        if self.G is None:
+            self.G=nx.Graph()
+
+
+        self.G.clear()
+
+
+        magazzini=DAO.get_magazzino()
+
+        tratta=DAO.get_tratta(anno_utente=year)
+
+
+
+
+
+
 
 
 
