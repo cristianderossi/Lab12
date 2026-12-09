@@ -1,4 +1,5 @@
 import networkx as nx
+from networkx.algorithms.threshold import shortest_path
 
 from database.dao import DAO
 
@@ -91,6 +92,37 @@ class Model:
     # TODO
 
     def cammino_minimo(self,soglia):
+
+      grafo_filtrato=nx.Graph()
+
+      for u,v,d in self.G.edges(data=True):
+
+          if d['weight']> soglia:
+
+              grafo_filtrato.add_edge(u,v,weight=d['weight'])
+
+      cammino_migliore=[]
+      miglior_costo=[]
+
+      for partenza in grafo_filtrato:
+
+          cammini=nx.shortest_path(grafo_filtrato,source=partenza,weight='weight')
+
+          for arrivo, cammino in cammini.items():
+              if len(cammino) >= 3:  # almeno 3 nodi = almeno 2 archi
+                  costo = nx.path_weight(grafo_filtrato, cammino, weight='weight')
+                  if miglior_costo is None or costo < miglior_costo:
+                      miglior_costo = costo
+                      miglior_cammino = cammino
+
+      return miglior_camino
+
+
+
+
+
+
+
 
 
 
