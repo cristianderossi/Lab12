@@ -81,12 +81,6 @@ class Model:
             elif  d['weight'] > soglia:
                     peso_max+=1
 
-        if peso_min==0:
-
-            return None,None
-
-        if peso_max==0:
-            return None,None
 
         return peso_min,peso_max
 
