@@ -61,6 +61,7 @@ class Model:
 
 
 
+
     def get_edges_weight_min_max(self):
         """
         Restituisce min e max peso degli archi nel grafo
