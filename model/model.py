@@ -1,5 +1,5 @@
 import networkx as nx
-from networkx.algorithms.threshold import shortest_path
+
 
 from database.dao import DAO
 
@@ -102,7 +102,7 @@ class Model:
               grafo_filtrato.add_edge(u,v,weight=d['weight'])
 
       cammino_migliore=[]
-      miglior_costo=[]
+      miglior_costo=None
 
       for partenza in grafo_filtrato:
 
@@ -113,9 +113,10 @@ class Model:
                   costo = nx.path_weight(grafo_filtrato, cammino, weight='weight')
                   if miglior_costo is None or costo < miglior_costo:
                       miglior_costo = costo
-                      miglior_cammino = cammino
+                      cammino_migliore = cammino
 
-      return miglior_camino
+      return cammino_migliore
+
 
 
 
