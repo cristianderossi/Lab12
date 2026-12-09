@@ -74,7 +74,7 @@ class DAO:
                     id=row['id'],
                     id_magazzino1=row['id_magazzino1'],
                     id_magazzino2=row['id_magazzino2'],
-                    distanza=row['distanza'],
+                    distanza=float(row['distanza']),
                     tipo_strada=row['tipo_strada'],
                     anno=row['anno'])
 
@@ -86,6 +86,8 @@ class DAO:
             cnx.close()
 
         return result
+
+
 
 
 
