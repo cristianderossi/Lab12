@@ -1,7 +1,7 @@
 from dataclasses import dataclass
 
 @dataclass
-class Tratta:
+class Rotta:
 
 	id:int
 	id_magazzino1:int

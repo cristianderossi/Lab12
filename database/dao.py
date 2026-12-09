@@ -2,7 +2,7 @@ from database.DB_connect import DBConnect
 
 from model.magazzino import Magazzino
 
-from model.tratta import Tratta
+from model.rotta import Rotta
 
 
 
@@ -67,17 +67,17 @@ class DAO:
 
             query='select * from tratta where anno <= %s'
 
-            cursor.execute(query,(anno_utente))
+            cursor.execute(query,(anno_utente,))
 
             for row in cursor:
-                tratta=Tratta(
+                rotta=Rotta(
                     id=row['id'],
                     id_magazzino1=row['id_magazzino1'],
                     id_magazzino2=row['id_magazzino2'],
                     tipo_strada=row['tipo_strada'],
                     anno=row['anno'])
 
-                result.append(tratta)
+                result.append(rotta)
 
 
         finally:
