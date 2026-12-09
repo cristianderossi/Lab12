@@ -27,11 +27,7 @@ class Model:
         if self.G is None:
             self.G=nx.Graph()
 
-
         self.G.clear()
-
-
-        magazzini=DAO.get_magazzino()
 
         tratta=DAO.get_tratta(anno_utente=year)
 
@@ -39,26 +35,6 @@ class Model:
             peso=r.distanza*FATTORE_STRADA[r.tipo_strada]
 
             self.G.add_edge(r.id_magazzino1,r.id_magazzino2,weight=peso)
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 
@@ -71,6 +47,19 @@ class Model:
         """
         # TODO
 
+        pesi=[]
+
+        for u,v,d in self.G.edges(data=True):
+            pesi.append(d['weight'])
+
+        if len(pesi)==0:
+
+            return None,None
+
+        return min(pesi),max(pesi)
+
+
+
 
     def count_edges_by_threshold(self, soglia):
         """
@@ -80,6 +69,27 @@ class Model:
         :return maggiori: archi con peso > soglia
         """
         # TODO
+
+
+        peso_min=0
+        peso_max=0
+
+        numero_archi=self.G.number_of_edges()
+
+        if numero_archi>soglia:
+            peso_max+=1
+        else:
+            peso_min+=1
+
+        if len(peso_min)==0:
+            return None
+
+        if len(peso_max)==0:
+            return None
+
+        return peso_min,peso_max
+
+
 
 
 
