@@ -3,6 +3,12 @@ import networkx as nx
 from database.dao import DAO
 
 
+FATTORE_STRADA = {
+    'autostrada':1,
+    'statale':1.5,
+    'sferrata':2}
+
+
 class Model:
     def __init__(self):
         """Definire le strutture dati utili"""
@@ -28,6 +34,19 @@ class Model:
         magazzini=DAO.get_magazzino()
 
         tratta=DAO.get_tratta(anno_utente=year)
+
+        for r in tratta:
+            peso=r.distanza*FATTORE_STRADA[r.tipo_strada]
+
+            self.G.add_edge(r.id_magazzino1,r.id_magazzino2,weight=peso)
+
+
+
+
+
+
+
+
 
 
 
