@@ -89,3 +89,9 @@ class Model:
 
     """Implementare la parte di ricerca del cammino minimo"""
     # TODO
+
+    def cammino_minimo(self,soglia):
+
+
+
+
