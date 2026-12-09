@@ -6,7 +6,7 @@ from database.dao import DAO
 FATTORE_STRADA = {
     'autostrada':1,
     'statale':1.5,
-    'sferrata':2}
+    'sterrata':2}
 
 
 class Model:
