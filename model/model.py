@@ -76,9 +76,9 @@ class Model:
 
         for u,v,d in self.G.edges(data=True):
 
-            if d['weight'] < peso_min:
+            if d['weight'] < soglia:
                 peso_min+=1
-            elif  d['weight'] > peso_max:
+            elif  d['weight'] > soglia:
                     peso_max+=1
 
         if len(peso_min)==0:
@@ -89,8 +89,6 @@ class Model:
             return None,None
 
         return peso_min,peso_max
-
-
 
 
 
