@@ -5,6 +5,8 @@ class Model:
         """Definire le strutture dati utili"""
         # TODO
 
+        self.G=nx.DiGraph()
+
     def build_weighted_graph(self, year: int):
         """
         Costruisce il grafo pesato dei magazzini considerando solo le rotte con campo `anno` <= year passato
@@ -12,6 +14,12 @@ class Model:
         Il peso del grafo è dato dal prodotto "distanza * fattore_strada"
         """
         # TODO
+
+
+
+
+
+
 
     def get_edges_weight_min_max(self):
         """
@@ -21,6 +29,10 @@ class Model:
         """
         # TODO
 
+        return G.minimum_weight_edges(self.G)
+        return G.maximum_weight_edges(self.G)
+
+
     def count_edges_by_threshold(self, soglia):
         """
         Conta il numero di archi con peso < soglia e > soglia
@@ -29,6 +41,8 @@ class Model:
         :return maggiori: archi con peso > soglia
         """
         # TODO
+
+
 
     """Implementare la parte di ricerca del cammino minimo"""
     # TODO
