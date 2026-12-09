@@ -74,20 +74,23 @@ class Model:
         peso_min=0
         peso_max=0
 
-        numero_archi=self.G.number_of_edges()
+        for u,v,d in self.G.edges(data=True):
 
-        if numero_archi>soglia:
-            peso_max+=1
-        else:
-            peso_min+=1
+            if d['weight'] < peso_min:
+                peso_min+=1
+            elif  d['weight'] > peso_max:
+                    peso_max+=1
 
         if len(peso_min)==0:
-            return None
+
+            return None,None
 
         if len(peso_max)==0:
-            return None
+            return None,None
 
-        return len(peso_min),len(peso_max)
+        return peso_min,peso_max
+
+
 
 
 
