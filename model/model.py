@@ -131,7 +131,7 @@ class Model:
         self.costo_migliore=None
 
         for partenza in self._grafo_filtrato.nodes:
-            self._ricorsione=[partenza,0]
+            self._ricorsione=([partenza,0])
 
         return self._cammino_migliore
 
