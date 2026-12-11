@@ -119,6 +119,27 @@ class Model:
 
 
 
+    def cammino_minimo_ricorsivo(self,soglia):
+
+        self._grafo_filtrato=nx.Graph()
+
+        for u,v,d in self.G.edges(data=True):
+            if d['weight'] > soglia:
+                self._grafo_filtrato.add_edge(u,v,weight=d['weight'])
+
+        self.cammino_migliore=[]
+        self.costo_migliore=None
+
+        for partenza in self._grafo_filtrato.nodes:
+            self._ricorsione=[partenza,0]
+
+        return self._cammino_migliore
+
+
+
+
+
+
 
 
 
