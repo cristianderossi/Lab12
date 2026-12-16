@@ -140,9 +140,42 @@ class Model:
     def _ricorsione(self):
 
         if self.costo_migliore is not None and costo_parziale >= self.costo_migliore:
-         return
 
-        ... manca una parte da finire
+            def _ricorsione(self, parziale, costo_parziale):
+
+                # A) potatura: se il costo ha già raggiunto il migliore, inutile continuare
+                if self._costo_migliore is not None and costo_parziale >= self._costo_migliore:
+                    return
+
+                # B) almeno 3 nodi (= almeno 2 archi): soluzione valida e migliore della precedente
+                if len(parziale) >= 3:
+                    self._costo_migliore = costo_parziale
+                    self._cammino_migliore = list(parziale)  # copia della lista
+
+                # C) provo ad allungare il cammino con ogni vicino non ancora visitato
+                ultimo = parziale[-1]
+                for vicino in self._grafo_filtrato.neighbors(ultimo):
+                    if vicino not in parziale:
+                        peso = self._grafo_filtrato[ultimo][vicino]['weight']
+                        parziale.append(vicino)  # faccio il passo
+                        self._ricorsione(parziale, costo_parziale + peso)  # continuo da lì
+                        parziale.pop()  # torno indietro
+
+            def get_archi_cammino(self, cammino):
+                """
+				Trasforma la lista di nodi del cammino nella lista dei suoi archi
+				:return: lista di tuple (magazzino_partenza, magazzino_arrivo, peso)
+				"""
+                archi = []
+                for i in range(len(cammino) - 1):
+                    u = cammino[i]
+                    v = cammino[i + 1]
+                    archi.append((self.magazzini.get(u), self.magazzini.get(v), self.G[u][v]['weight']))
+                return archi
+
+
+
+
 
 
 
