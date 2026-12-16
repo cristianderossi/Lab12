@@ -37,7 +37,7 @@ class DAO:
             for row in cursor:
                 magazzino=Magazzino(
                 id=row['id'],
-                nome=row['nome']
+                nome=row['nome'],
                 citta=row['citta'])
 
                 result.append(magazzino)

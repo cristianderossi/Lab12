@@ -16,6 +16,8 @@ class Model:
         # TODO
 
         self.G=nx.Graph()
+        self.magazzini={}
+
 
     def build_weighted_graph(self, year: int):
         """
@@ -31,6 +33,15 @@ class Model:
         self.G.clear()
 
         tratta=DAO.get_tratta(anno_utente=year)
+
+        if tratta is None:  # database non raggiungibile
+            return
+
+        if len(self.magazzini) == 0:
+            lista_magazzini = DAO.get_magazzino()
+            if lista_magazzini is not None:
+                for m in lista_magazzini:
+                    self.magazzini[m.id] = m
 
         for r in tratta:
             peso=r.distanza*FATTORE_STRADA[r.tipo_strada]
@@ -131,7 +142,7 @@ class Model:
         self._costo_migliore=None
 
         for partenza in self._grafo_filtrato.nodes:
-            self._ricorsione=([partenza,0])
+            self._ricorsione([partenza],0)
 
         return self._cammino_migliore
 
