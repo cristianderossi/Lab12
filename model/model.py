@@ -127,8 +127,8 @@ class Model:
             if d['weight'] > soglia:
                 self._grafo_filtrato.add_edge(u,v,weight=d['weight'])
 
-        self.cammino_migliore=[]
-        self.costo_migliore=None
+        self._cammino_migliore=[]
+        self._costo_migliore=None
 
         for partenza in self._grafo_filtrato.nodes:
             self._ricorsione=([partenza,0])
@@ -137,11 +137,9 @@ class Model:
 
 
 
-    def _ricorsione(self):
 
-        if self.costo_migliore is not None and costo_parziale >= self.costo_migliore:
 
-            def _ricorsione(self, parziale, costo_parziale):
+    def _ricorsione(self, parziale, costo_parziale):
 
                 # A) potatura: se il costo ha già raggiunto il migliore, inutile continuare
                 if self._costo_migliore is not None and costo_parziale >= self._costo_migliore:
@@ -161,7 +159,7 @@ class Model:
                         self._ricorsione(parziale, costo_parziale + peso)  # continuo da lì
                         parziale.pop()  # torno indietro
 
-            def get_archi_cammino(self, cammino):
+    def get_archi_cammino(self, cammino):
                 """
 				Trasforma la lista di nodi del cammino nella lista dei suoi archi
 				:return: lista di tuple (magazzino_partenza, magazzino_arrivo, peso)
