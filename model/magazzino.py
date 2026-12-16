@@ -6,6 +6,9 @@ class Magazzino:
 
 	id:int
 	nome:str
+	citta:str
+
+
 
 
 
